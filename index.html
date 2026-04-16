@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Menu Restoran</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 20px; }
+    h1 { color: #b22222; }
+    .item { margin: 20px 0; display: flex; align-items: flex-start; }
+    .info { margin-left: 15px; }
+    .desc { font-size: 14px; color: #555; }
+    #total { font-weight: bold; margin-top: 20px; }
+    button { background: green; color: white; padding: 10px; border: none; cursor: pointer; }
+    img { width: 120px; height: auto; border-radius: 8px; }
+  </style>
+</head>
+<body>
+  <h1>Menu Restoran</h1>
+
+  <!-- Breakfast Raw Full Breakfast -->
+  <div class="item">
+    <img src="https://images.unsplash.com/photo-1601050690183-3f3a7c6f3a" alt="Raw full breakfast">
+    <div class="info">
+      <label><input type="checkbox" value="70000" data-name="Appetizer Spring Roll"> Appetizer Spring Roll - Rp20.000</label>
+      <div class="desc">Spring Roll sehat, cocok untuk pre-workout. Kalori: 150 gram. Pajak Rp9.000, Service Rp2.000.</div>
+    </div>
+  </div>
+
+  <!-- Nasi Goreng Spesial -->
+  <div class="item">
+    <img src="https://images.unsplash.com/photo-1604908177522-402d3c8e6f3a" alt="Nasi Goreng">
+    <div class="info">
+      <label><input type="checkbox" value="50000" data-name="Nasi Goreng Spesial"> Nasi Goreng Spesial - Rp50.000</label>
+      <div class="desc">Nasi goreng dengan ayam suwir, telur, dan bumbu khas Indonesia.</div>
+    </div>
+  </div>
+
+  <!-- Jus Alpukat -->
+  <div class="item">
+    <img src="https://images.unsplash.com/photo-1617196037303-5f3c3a7c6f3a" alt="Jus Alpukat">
+    <div class="info">
+      <label><input type="checkbox" value="20000" data-name="Jus Alpukat"> Jus Alpukat - Rp20.000</label>
+      <div class="desc">Jus segar dari alpukat pilihan, ditambah susu kental manis.</div>
+    </div>
+  </div>
+
+  <!-- Es Teh Manis -->
+  <div class="item">
+    <img src="https://images.unsplash.com/photo-1627308595229-7830a5c91f9f" alt="Es Teh Manis">
+    <div class="info">
+      <label><input type="checkbox" value="10000" data-name="Es Teh Manis"> Es Teh Manis - Rp10.000</label>
+      <div class="desc">Teh segar dengan gula asli, disajikan dingin.</div>
+    </div>
+  </div>
+
+  <div id="total">Total: Rp0</div>
+  <button onclick="pesanWA()">Pesan via WhatsApp</button>
+
+  <script>
+    function hitungTotal() {
+      let subtotal = 0;
+      document.querySelectorAll('input[type=checkbox]:checked').forEach(item => {
+        subtotal += parseInt(item.value);
+      });
+      // Pajak dan service charge default (12% dan 5%)
+      let tax = subtotal * 0.12;
+      let service = subtotal * 0.05;
+      let grandTotal = subtotal + tax + service;
+
+      document.getElementById('total').innerText =
+        "Subtotal: Rp" + subtotal.toLocaleString() +
+        " | Pajak: Rp" + tax.toLocaleString() +
+        " | Service: Rp" + service.toLocaleString() +
+        " | Grand Total: Rp" + grandTotal.toLocaleString();
+
+      return {subtotal, tax, service, grandTotal};
+    }
+
+    document.querySelectorAll('input[type=checkbox]').forEach(item => {
+      item.addEventListener('change', hitungTotal);
+    });
+
+    function pesanWA() {
+      let pesanan = [];
+      document.querySelectorAll('input[type=checkbox]:checked').forEach(item => {
+        pesanan.push(item.dataset.name + " - Rp" + item.value);
+      });
+      let total = hitungTotal();
+      let text = "Halo, saya ingin pesan:\n" + pesanan.join("\n") +
+                 "\nSubtotal: Rp" + total.subtotal.toLocaleString() +
+                 "\nPajak: Rp" + total.tax.toLocaleString() +
+                 "\nService: Rp" + total.service.toLocaleString() +
+                 "\nGrand Total: Rp" + total.grandTotal.toLocaleString();
+      let nomor = "6281234567890"; // ganti dengan nomor WA restoran
+      let url = "https://wa.me/" + nomor + "?text=" + encodeURIComponent(text);
+      window.open(url, "_blank");
+    }
+  </script>
+</body>
+</html>
